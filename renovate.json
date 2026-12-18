@@ -21,5 +21,15 @@
       "groupName": "github actions (minor and patch)",
       "groupSlug": "github-actions-minor-patch"
     }
+  ],
+  "customManagers": [
+    {
+      "description": "Track staticcheck version used by the CI workflow",
+      "customType": "regex",
+      "managerFilePatterns": [".github/workflows/build.yaml"],
+      "matchStrings": ["STATICCHECK_VERSION: *'(?<currentValue>[^']+)'"],
+      "depNameTemplate": "dominikh/go-tools",
+      "datasourceTemplate": "github-releases"
+    }
   ]
 }
