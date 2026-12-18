@@ -17,7 +17,7 @@ RESET  := $(shell tput -Txterm sgr0)
 
 # Configuration
 GOLANGCI_LINT_IMAGE = golangci/golangci-lint:latest-alpine
-YAMLLINT_IMAGE = cytopia/yamllint:latest
+YAMLLINT_IMAGE = pipelinecomponents/yamllint:latest
 COVERAGE_EXPORT = false # Set to 'true' if 'COVERAGE_FILE' should be kept, otherwise it is deleted.
 COVERAGE_FILE = profile.cov
 BINARY_NAME = calendarsync
