@@ -22,7 +22,7 @@ COVERAGE_EXPORT = false # Set to 'true' if 'COVERAGE_FILE' should be kept, other
 COVERAGE_FILE = profile.cov
 BINARY_NAME = calendarsync
 
-.PHONY: all test build vendor
+.PHONY: all test build vendor mockery
 
 all: help
 
@@ -47,8 +47,10 @@ vendor: ## Vendor dependencies
 
 ## Test
 
-test: ## Run all tests
-	$(GO) run github.com/vektra/mockery/v2@v2.53.3
+mockery: ## Regenerate mocks
+	$(GO) tool mockery
+
+test: mockery ## Run all tests
 	$(GOTEST) -race $(GOLIST)
 
 coverage: ## Run tests with coverage and export it into 'profile.cov'. If 'COVERAGE_EXPORT' is true, 'COVERAGE_FILE' is written
