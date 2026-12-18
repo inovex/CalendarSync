@@ -1,0 +1,28 @@
+# VCS and CI metadata
+.git
+.github
+.gitmodules
+
+# Build artifacts (rebuilt inside the image)
+bin
+dist
+
+# Docs and samples, not needed for the build
+docs
+assets
+testdata
+*.md
+
+# Local config and secrets: never send these into the build context
+.env*
+auth-storage.yaml
+example.sync.yaml
+local.sync.yaml
+*.local.sync.yaml
+
+# Tooling and misc
+Makefile
+docker-compose.yml
+renovate.json
+.goreleaser.yaml
+.goreleaser.dockerfile
