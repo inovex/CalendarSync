@@ -1,7 +1,7 @@
 inpackage: false
 dir: "{{.InterfaceDirRelative}}/mocks"
-mockname: "{{.InterfaceName}}"
-outpkg: "mocks"
+structname: "{{.InterfaceName}}"
+pkgname: "mocks"
 filename: "{{.InterfaceName}}.go"
 packages:
   github.com/inovex/CalendarSync/internal/sync:

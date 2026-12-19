@@ -1,11 +1,10 @@
-FROM golang:1.23.0-bullseye AS Build
+FROM golang:1.27.5-bookworm AS Build
 
 RUN mkdir /build
-ADD . /build
+COPY . /build
 WORKDIR /build
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
 
-RUN CGO_ENABLED=0 go build -o calendarsync -mod=vendor ./cmd/calendarsync
+RUN CGO_ENABLED=0 go build -o calendarsync ./cmd/calendarsync
 
 FROM scratch
 

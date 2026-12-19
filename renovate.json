@@ -1,6 +1,35 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended"
+    "config:recommended",
+    "docker:pinDigests",
+    "security:gomodIndirectSecurityUpdates"
+  ],
+  "packageRules": [
+    {
+      "description": "Group all non-major Go module updates into a single PR",
+      "matchManagers": ["gomod"],
+      "matchDepTypes": ["require", "indirect"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "go modules (minor and patch)",
+      "groupSlug": "gomod-minor-patch"
+    },
+    {
+      "description": "Group all non-major GitHub Actions updates into a single PR",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "github actions (minor and patch)",
+      "groupSlug": "github-actions-minor-patch"
+    }
+  ],
+  "customManagers": [
+    {
+      "description": "Track staticcheck version used by the CI workflow",
+      "customType": "regex",
+      "managerFilePatterns": [".github/workflows/build.yaml"],
+      "matchStrings": ["STATICCHECK_VERSION: *'(?<currentValue>[^']+)'"],
+      "depNameTemplate": "dominikh/go-tools",
+      "datasourceTemplate": "github-releases"
+    }
   ]
 }

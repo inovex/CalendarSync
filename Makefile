@@ -17,12 +17,12 @@ RESET  := $(shell tput -Txterm sgr0)
 
 # Configuration
 GOLANGCI_LINT_IMAGE = golangci/golangci-lint:latest-alpine
-YAMLLINT_IMAGE = cytopia/yamllint:latest
+YAMLLINT_IMAGE = pipelinecomponents/yamllint:latest
 COVERAGE_EXPORT = false # Set to 'true' if 'COVERAGE_FILE' should be kept, otherwise it is deleted.
 COVERAGE_FILE = profile.cov
 BINARY_NAME = calendarsync
 
-.PHONY: all test build vendor
+.PHONY: all test build vendor mockery
 
 all: help
 
@@ -47,8 +47,10 @@ vendor: ## Vendor dependencies
 
 ## Test
 
-test: ## Run all tests
-	$(GO) run github.com/vektra/mockery/v2@v2.53.3
+mockery: ## Regenerate mocks
+	$(GO) tool mockery
+
+test: mockery ## Run all tests
 	$(GOTEST) -race $(GOLIST)
 
 coverage: ## Run tests with coverage and export it into 'profile.cov'. If 'COVERAGE_EXPORT' is true, 'COVERAGE_FILE' is written
@@ -63,7 +65,7 @@ endif
 lint: lint-go lint-yaml lint-dockerfile ## Run all linters
 
 lint-go: ## Lint all GO files
-	$(DOCKER) run --rm -it -v $(PWD):/app -w /app $(GOLANGCI_LINT_IMAGE) golangci-lint run --go "1.25"
+	$(DOCKER) run --rm -it -v $(PWD):/app -w /app $(GOLANGCI_LINT_IMAGE) golangci-lint run --go "1.27"
 
 lint-yaml: ## Lint all YAML files
 	$(DOCKER) run --rm -it -v $(PWD):/data $(YAMLLINT_IMAGE) -f parsable $(YAMLFILES)
