@@ -68,20 +68,17 @@ func (g *GCalClient) ListEvents(ctx context.Context, starttime time.Time, endtim
 		return nil, fmt.Errorf("failed to list eventList from calendar %s: %w", g.CalendarId, err)
 	}
 
-	var loadedEvents []models.Event
-	for _, event := range eventList.Items {
-		loadedEvents = append(loadedEvents, calendarEventToEvent(event, g.GetCalendarHash()))
-	}
-
-	// if the responses 'nextPageToken' is set, the result is paginated and more data to be loaded recursively
+	// loadPages appends to the slice it is given, so convert only once all pages are loaded
+	allItems := eventList.Items
 	if eventList.NextPageToken != "" {
-		err := g.loadPages(listCall, &eventList.Items, eventList.NextPageToken)
-		if err != nil {
+		if err := g.loadPages(listCall, &allItems, eventList.NextPageToken); err != nil {
 			return nil, err
 		}
-		for _, pageEvent := range eventList.Items {
-			loadedEvents = append(loadedEvents, calendarEventToEvent(pageEvent, g.GetCalendarHash()))
-		}
+	}
+
+	var loadedEvents []models.Event
+	for _, event := range allItems {
+		loadedEvents = append(loadedEvents, calendarEventToEvent(event, g.GetCalendarHash()))
 	}
 	return loadedEvents, nil
 }
