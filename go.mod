@@ -13,6 +13,7 @@ require (
 	github.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c
 	github.com/stretchr/testify v1.12.1
 	github.com/urfave/cli/v2 v2.27.7
+	github.com/urfave/cli/v3 v3.16.3
 	go.uber.org/ratelimit v0.3.1
 	golang.org/x/oauth2 v0.38.0
 	google.golang.org/api v0.319.0
