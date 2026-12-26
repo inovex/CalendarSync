@@ -6,6 +6,7 @@ require (
 	filippo.io/age v1.4.0
 	github.com/aquilax/truncate v1.0.1
 	github.com/cenkalti/backoff/v4 v4.3.0
+	github.com/cenkalti/backoff/v7 v7.1.3
 	github.com/charmbracelet/log v1.0.1
 	github.com/emersion/go-ical v0.0.0-20250609112844-439c63cef608
 	github.com/emersion/go-webdav v0.8.1
